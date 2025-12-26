@@ -1,0 +1,58 @@
+﻿<Window x:Class="MinesweeperWPF.TopRecordsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Лучшие рекорды" 
+        Height="500" 
+        Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Лучшие рекорды" 
+                   FontSize="20" FontWeight="Bold" 
+                   HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+        <ListView Grid.Row="1" Name="RecordsListView"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Игрок" Width="150" 
+                                   DisplayMemberBinding="{Binding User.Username}"/>
+                    <GridViewColumn Header="Сложность" Width="100" 
+                                   DisplayMemberBinding="{Binding Difficulty}"/>
+                    <GridViewColumn Header="Время (сек)" Width="100">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding TimeInSeconds}" 
+                                          HorizontalAlignment="Right"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Дата" Width="150">
+                        <GridViewColumn.DisplayMemberBinding>
+                            <Binding Path="GameDate" StringFormat="dd.MM.yyyy HH:mm"/>
+                        </GridViewColumn.DisplayMemberBinding>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Очки" Width="80">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Score}" 
+                                          HorizontalAlignment="Right"
+                                          FontWeight="Bold"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Button Grid.Row="2" Content="Закрыть" 
+                HorizontalAlignment="Right" Width="100" Margin="0,10,0,0"
+                Click="CloseButton_Click"/>
+    </Grid>
+</Window>
