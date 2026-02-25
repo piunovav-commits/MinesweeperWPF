@@ -1,0 +1,13 @@
+﻿<Window x:Class="FiguresApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Factory Method (3 цвета)" Height="300" Width="500">
+    <StackPanel Margin="10">
+        <ComboBox x:Name="ColorBox" SelectionChanged="OnColorChanged" Margin="5">
+            <ComboBoxItem Content="Красный" Tag="Red"/>
+            <ComboBoxItem Content="Синий" Tag="Blue"/>
+            <ComboBoxItem Content="Зелёный" Tag="Green"/>
+        </ComboBox>
+        <Canvas x:Name="Canvas" Background="LightGray" Width="450" Height="200"/>
+    </StackPanel>
+</Window>
